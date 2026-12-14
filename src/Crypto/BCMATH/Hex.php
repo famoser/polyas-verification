@@ -39,7 +39,9 @@ class Hex
         while (strlen($hex) > 0) {
             $number = bcmul($sixteen, $number);
             $first = substr($hex, 0, 1);
-            $number = bcadd($number, (string) hexdec($first));
+            /** @var numeric-string&uppercase-string $hexdec */
+            $hexdec = (string)hexdec($first);
+            $number = bcadd($number, $hexdec);
             $hex = substr($hex, 1);
         }
 
